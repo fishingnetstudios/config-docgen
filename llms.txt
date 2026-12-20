@@ -1,0 +1,24 @@
+# Game
+
+> Generated configuration reference for the schemas in this ConfigDoc export.
+
+## Reference
+
+- [Schema index](./)
+- [Game](./schemas/game/)
+- [Arena](./schemas/arena/)
+- [Location](./schemas/location/)
+- [Exploration rules](./schemas/rules-12e4cb52b49c/)
+- [Quest](./schemas/quest/)
+- [Season](./schemas/season/)
+- [Server](./schemas/server/)
+- [Item](./schemas/item/)
+- [Warehouse](./schemas/warehouse/)
+- [World](./schemas/world/)
+- [Arena rules](./schemas/rules-210493f7cd02/)
+- [Team](./schemas/team/)
+- [Milestone](./schemas/milestone/)
+- [Potion](./schemas/potion/)
+- [Weapon](./schemas/weapon/)
+- [Storage](./schemas/storage/)
+- [Portal](./schemas/portal/)
