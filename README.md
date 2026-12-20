@@ -6,6 +6,8 @@ Install the scoped package using GitHub Packages. See [Usage](USAGE.md#install-t
 
 ## Try the example
 
+[Preview the Game documentation](http://fishingnetstudios.github.io/config-docgen).
+
 Use Node.js 22.13+, pnpm 12.30.1, Bash, curl, and a JDK with `java` and `javac` on your PATH. On Windows, `pnpm example` uses Git Bash from Git for Windows.
 
 ```sh

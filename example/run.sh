@@ -15,7 +15,16 @@ fi
 echo "Compiling Game"
 rm -rf .build/classes
 mkdir -p .build/classes
-javac -encoding UTF-8 -cp ".build/$jar" -d .build/classes java/*.java
+if [[ ${1:-} == --maven ]]; then
+  shift
+  # The release JAR bundles the Config libraries used by the example.
+  mvn -B -ntp org.apache.maven.plugins:maven-install-plugin:3.1.4:install-file \
+    -Dfile=".build/$jar" -DgroupId=example -DartifactId=configdoc-bundle \
+    -Dversion="$version" -Dpackaging=jar -DgeneratePom=true \
+    -Dconfig.version="$version" compile
+else
+  javac -encoding UTF-8 -cp ".build/$jar" -d .build/classes java/*.java
+fi
 # Simulate an optional plugin missing from the runtime classpath.
 mv .build/classes/example/voice/VoiceChannel.class .build/
 config=example/configdoc.config.ts
