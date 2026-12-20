@@ -1,14 +1,16 @@
 {
-  "name": "config-docgen",
+  "name": "@fishingnetstudios/config-docgen",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Build a static React reference site from a ConfigDoc JSON export",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "node scripts/generate.mjs && tsc && node scripts/copy-assets.mjs",
+    "example": "node example/run.mjs",
+    "test": "node example/run.mjs --model-only && pnpm build && node --test test/*.test.mjs",
+    "prepack": "pnpm build"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
@@ -17,5 +19,66 @@
     }
   },
   "packageManager": "pnpm@12.30.1",
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "@astryxdesign/cli": "^0.7.29",
+    "@astryxdesign/core": "^0.7.29",
+    "@astryxdesign/theme-butter": "^0.7.29",
+    "@astryxdesign/theme-neutral": "^0.7.29",
+    "@bprogress/react": "^1.2.7",
+    "@stylexjs/stylex": "^0.19.2",
+    "ajv": "^8.20.0",
+    "chokidar": "^6.0.1",
+    "lucide-react": "1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "json-schema-to-typescript": "^16.0.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  },
+  "bin": {
+    "configdocgen": "./lib/cli.js"
+  },
+  "files": [
+    "lib/generator/",
+    "lib/model/",
+    "lib/site/",
+    "lib/cli.js",
+    "lib/index.js",
+    "lib/index.d.ts",
+    "lib/neutral.js",
+    "lib/astryx-themes.js",
+    "CONTRIBUTING.md",
+    "USAGE.md",
+    "INTERNAL.md",
+    "configdoc-1.0.schema.json"
+  ],
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js"
+    },
+    "./model": {
+      "types": "./lib/model/index.d.ts",
+      "import": "./lib/model/index.js"
+    },
+    "./react": {
+      "types": "./lib/site/slots.d.ts",
+      "import": "./lib/site/slots.js"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fishingnetstudios/config-configdoc.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
 }

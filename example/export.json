@@ -1,0 +1,12 @@
+{
+  "configVersion": "1.0",
+  "classpath": { "inputs": [".build/classes"], "allowMissingTypes": true },
+  "factory": {
+    "class": "io.github.fishingnetstudios.config.example.model.Game",
+    "method": "factory"
+  },
+  "discovery": {
+    "roots": ["io.github.fishingnetstudios.config.example.model.Game"]
+  },
+  "output": { "file": "configdoc.json", "pretty": true }
+}

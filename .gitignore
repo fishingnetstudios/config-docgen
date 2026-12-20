@@ -1,0 +1,9 @@
+node_modules/
+lib/
+dist/
+.docgen-*/
+*.tgz
+references/
+src/model/generated.ts
+/example/.build/
+/example/configdoc.json
