@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "astryx-design-system": {
+      "commit": "da66767fe67117592ffe94ff7d9c2ae820990c28",
+      "computedHash": "fae7babc6ae614ef68d346cbd0122c2f95a551e786ee57b70935e391a6785a81",
+      "skillPath": "astryx-design-system/SKILL.md",
+      "source": "anhcraft/skills",
+      "sourceType": "github"
+    },
+    "frontend-foundations": {
+      "commit": "da66767fe67117592ffe94ff7d9c2ae820990c28",
+      "computedHash": "00b996d1804bd0a18f4e3b898369aba8698f1d61c80ef437e4d15874a9c51dc2",
+      "skillPath": "frontend-foundations/SKILL.md",
+      "source": "anhcraft/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
