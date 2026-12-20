@@ -4,6 +4,29 @@ Config DocGen consumes the ConfigDoc JSON model exported by [FishingNet Studios 
 
 Install the scoped package using GitHub Packages. See [Usage](USAGE.md#install-the-generator). With an export in the current directory, run `pnpm exec configdocgen build --input configdoc.json`.
 
+## From Java configuration to a website
+
+```mermaid
+flowchart TD
+    Source["Java source declares configuration with the Config library"]
+    Compile["Compile with javac or Maven using the Config libraries bundled in the ConfigDoc CLI JAR"]
+    Classes["Compiled Java classes"]
+    Export["ConfigDoc CLI (config-configdoc-cli) loads the classes and exports their configuration schemas"]
+    ExportSettings["export.json selects the classpath, factory, and roots"]
+    Model["configdoc.json"]
+    Generate["Config DocGen validates the JSON and generates a static reference site"]
+    SiteSettings["configdoc.config.ts sets the site title, theme, and base path"]
+    Output["Static HTML, CSS, JavaScript, and search data"]
+    Preview["Preview locally"]
+    Publish["Deploy to GitHub Pages or another static host"]
+
+    Source --> Compile --> Classes --> Export --> Model --> Generate --> Output
+    ExportSettings --> Export
+    SiteSettings --> Generate
+    Output --> Preview
+    Output --> Publish
+```
+
 ## Try the example
 
 [Preview the Game documentation](http://fishingnetstudios.github.io/config-docgen).
