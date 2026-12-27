@@ -1,6 +1,6 @@
 # Config DocGen
 
-Config DocGen consumes the ConfigDoc JSON model exported by [FishingNet Studios Config](https://github.com/fishingnetstudios/config) and generates a static configuration reference website. Each schema gets a page with searchable properties, contextual type links, and optional Javadoc links. Deploy the generated files to any static host that serves directory indexes.
+Config DocGen consumes the ConfigDoc JSON model exported by [Config](https://github.com/fishingnetstudios/config) and generates a static configuration reference website. Each schema gets a page with searchable properties, contextual type links, and optional Javadoc links. Deploy the generated files to any static host that serves directory indexes.
 
 Install the scoped package using GitHub Packages. See [Usage](USAGE.md#install-the-generator). With an export in the current directory, run `pnpm exec configdocgen build --input configdoc.json`.
 
@@ -51,3 +51,17 @@ See the [Game walkthrough](example/README.md) for runtime mapping, schema naviga
 - [Contributing](CONTRIBUTING.md) describes local development, tests, and pull requests.
 - [Internals](INTERNAL.md) explains model validation, type resolution, routing, and rendering.
 - [ConfigDoc 1.0 JSON Schema](configdoc-1.0.schema.json) defines the input structure accepted by the generator.
+
+## Sponsoring
+
+| Join Us  | Join Us  |
+|---|---|
+| [![Alt text](./assets/discord-banner.png)](https://discord.gg/HRAEKapRwx)  | [![Alt text](./assets/b2l-banner.png)](https://buildtolaunch.org/join/6e18cb334baa1a40?k=referral)  |
+
+[![Alt text](./assets/freaksmc-banner.png)](https://freaksmc.com/?ref=BANHMI)
+
+## License
+
+This repository is licensed under MIT license.
+
+![](./assets/studio-banner.png)
