@@ -1,6 +1,6 @@
 # Contributing to Config DocGen
 
-Read [Internals](INTERNAL.md) for the build pipeline and [Usage](USAGE.md) for the public behavior. Open or find an issue before submitting a pull request. Comment on it to coordinate work and request assignment.
+Read [Internals](INTERNAL.md) for the build pipeline and [the usage guides](docs/README.md) for the public behavior. Open or find an issue before submitting a pull request. Comment on it to coordinate work and request assignment.
 
 ## Set up the checkout
 
@@ -16,7 +16,7 @@ Open [Game](http://127.0.0.1:5173/my-app/). Run `pnpm example --model-only` afte
 
 ## Make a change
 
-- Follow the existing strict TypeScript and NodeNext import conventions. Keep the CLI and Vite build code out of the browser bundle. Preserve the public package entry points described in [Usage](USAGE.md#public-package-api).
+- Follow the existing strict TypeScript and NodeNext import conventions. Keep the CLI and Vite build code out of the browser bundle. Preserve the public package entry points described in [the package overview](docs/README.md#public-package-api).
 - For model changes, check the exporter's contract first. Update the schema source and regenerate types as described in [Internals](INTERNAL.md#model-validation).
 - For UI changes, use the installed Astryx components and theme tokens. Check the relevant API with `pnpm exec astryx component <Component>`. Keep the initial browser render consistent with the generated HTML.
 - Use pnpm for dependency changes and include the corresponding lockfile changes. Keep generated output in `lib/` and `example/dist/` out of commits.
@@ -39,7 +39,7 @@ pnpm exec configdocgen preview --config example/configdoc.config.ts
 
 ## Pull requests
 
-Link the issue, explain the user-visible outcome, and list the checks you ran. Include reproduction steps for fixes and before-and-after screenshots for visual changes. Update [Usage](USAGE.md) for public behavior and [Internals](INTERNAL.md) for architectural or algorithm changes.
+Link the issue, explain the user-visible outcome, and list the checks you ran. Include reproduction steps for fixes and before-and-after screenshots for visual changes. Update [the usage guides](docs/README.md) for public behavior and [Internals](INTERNAL.md) for architectural or algorithm changes.
 
 ## Commit messages
 

@@ -36,7 +36,7 @@ Press Ctrl+C in both terminals when finished.
 
 ## Use another project
 
-1. Copy `src/index.ts`, `tsconfig.json` and `wrangler.jsonc` to a new project. Keep the `src/` directory. Use `pnpm init` and configure [GitHub Packages](../USAGE.md#install-the-generator).
+1. Copy `src/index.ts`, `tsconfig.json` and `wrangler.jsonc` to a new project. Keep the `src/` directory. Use `pnpm init` and configure [GitHub Packages](../docs/README.md#prepare-your-project).
 2. Once the package is published, run `pnpm add @fishingnetstudios/config-docgen-mcp` and `pnpm add -D wrangler typescript`.
 3. Put the export at `src/configdoc.json` and change the import in `src/index.ts` to `./configdoc.json`. Set the MCP server name and version. Choose a unique Worker name in `wrangler.jsonc`.
 4. Run `pnpm exec wrangler dev --local` and connect your client. Verify the bundle with `pnpm exec wrangler deploy --dry-run`.

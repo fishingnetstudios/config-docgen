@@ -8,7 +8,7 @@ This pnpm workspace contains three packages available through GitHub Packages on
 - [@fishingnetstudios/config-docgen-static](packages/static/) builds the site with React and Vite and provides the `configdocgen` CLI.
 - [@fishingnetstudios/config-docgen-mcp](packages/mcp/) serves one export as read-only documentation over Streamable HTTP. [Run the Worker locally](example-mcp/) with Wrangler and [explore the tools in MCP Inspector](example-mcp/#inspect-the-running-worker).
 
-See [Usage](USAGE.md#install-the-generator). With an export in the current directory, run `pnpm exec configdocgen build --input configdoc.json`.
+[Get started with the static site or MCP server](docs/README.md). With an export in the current directory, run `pnpm exec configdocgen build --input configdoc.json`.
 
 ## From Java configuration to a website
 
@@ -53,7 +53,9 @@ See the [Game walkthrough](example/README.md) for runtime mapping, schema naviga
 
 ## Documentation
 
-- [Usage](USAGE.md) covers setup, a copyable AI editor prompt, site customization, and deployment.
+- [Quick start](docs/README.md) includes a copyable AI setup prompt.
+- [Deployment](docs/deployment.md) covers static hosting and the MCP Worker.
+- Explore [static site customization](docs/static.md), [MCP tools](docs/mcp.md) and [Core](docs/core.md).
 - [Contributing](CONTRIBUTING.md) describes local development, tests, and pull requests.
 - [Internals](INTERNAL.md) explains model validation, type resolution, routing, and rendering.
 - [ConfigDoc 1.0 JSON Schema](packages/core/configdoc-1.0.schema.json) defines the input structure accepted by the generator.

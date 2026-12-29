@@ -6,7 +6,7 @@ Serve a single ConfigDoc 1.x export as public, read-only documentation over Stre
 
 ## Worker entry point
 
-Install `@fishingnetstudios/config-docgen-mcp` using the [GitHub Packages setup](https://github.com/fishingnetstudios/config-docgen/blob/main/USAGE.md#install-the-generator). Import your export alongside the Worker source.
+Install `@fishingnetstudios/config-docgen-mcp` using the [GitHub Packages setup](https://github.com/fishingnetstudios/config-docgen/blob/main/docs/README.md#prepare-your-project). Import your export alongside the Worker source.
 
 ```ts
 import { createConfigDocWorker } from "@fishingnetstudios/config-docgen-mcp";

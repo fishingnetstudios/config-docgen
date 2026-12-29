@@ -14,4 +14,4 @@ export default {
 };
 ```
 
-The parser also accepts a parsed object. See the [document API](https://github.com/fishingnetstudios/config-docgen/blob/main/USAGE.md#public-package-api).
+The parser also accepts a parsed object. See the [document API](https://github.com/fishingnetstudios/config-docgen/blob/main/docs/core.md).
