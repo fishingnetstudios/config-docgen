@@ -1,7 +1,7 @@
 {
   "name": "@fishingnetstudios/config-docgen-static",
   "description": "Build a static React reference site from a ConfigDoc JSON export",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "MIT",
   "type": "module",
   "repository": {

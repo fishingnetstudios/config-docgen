@@ -1,7 +1,7 @@
 {
   "name": "@fishingnetstudios/config-docgen-core",
   "description": "Parse and validate ConfigDoc exports in JavaScript and TypeScript",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "MIT",
   "type": "module",
   "repository": {
