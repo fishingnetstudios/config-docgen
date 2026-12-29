@@ -5,7 +5,11 @@ import {
   type AnchorHTMLAttributes,
 } from "react";
 import type { Manifest, Page, Route } from "./data.js";
-import type { BindingPath, Property, Schema } from "../model/index.js";
+import type {
+  BindingPath,
+  Property,
+  Schema,
+} from "@fishingnetstudios/config-docgen-core";
 import type { SlotName } from "../index.js";
 /** Site data and helpers available to every slot component. */
 export interface LayoutSlotProps {

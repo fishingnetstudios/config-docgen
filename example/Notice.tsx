@@ -1,4 +1,4 @@
-import type { SchemaSlotProps } from "@fishingnetstudios/config-docgen/react";
+import type { SchemaSlotProps } from "@fishingnetstudios/config-docgen-static/react";
 import styles from "./Notice.module.css";
 export default function Notice({ schema }: SchemaSlotProps) {
   return (

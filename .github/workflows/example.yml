@@ -35,7 +35,7 @@ jobs:
       - name: Build the example site
         run: |
           pnpm build
-          node lib/cli.js build --config example/configdoc.config.ts --base /config-docgen/
+          pnpm exec configdocgen build --config example/configdoc.config.ts --base /config-docgen/
           touch example/dist/.nojekyll
 
       - name: Publish the site to gh-pages

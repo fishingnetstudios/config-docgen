@@ -2,8 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, writeFile, rm } from "node:fs/promises";
 import { resolve, join } from "node:path";
-import { slots } from "@fishingnetstudios/config-docgen";
-import { settings, publish } from "../lib/generator/build.js";
+import { slots } from "@fishingnetstudios/config-docgen-static";
+import { settings, publish } from "../packages/static/lib/generator/build.js";
 
 test("renders all eleven slots, honors the deployment base and keeps a good build on invalid input", async (t) => {
   const directory = await mkdtemp(resolve(".docgen-"));

@@ -54,5 +54,5 @@ pnpm build
 if [[ $config == example/edges.config.ts ]]; then
   node example/inspect.mjs
 fi
-node lib/cli.js build --config "$config"
-exec node lib/cli.js preview --config "$config" "$@"
+pnpm exec configdocgen build --config "$config"
+exec pnpm exec configdocgen preview --config "$config" "$@"

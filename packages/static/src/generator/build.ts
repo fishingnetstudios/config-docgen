@@ -19,7 +19,7 @@ import {
 } from "node:fs/promises";
 import { generateThemeCSS, isDefinedTheme } from "@astryxdesign/core/theme";
 import { slots, type SiteConfig } from "../index.js";
-import { parseDocument } from "../model/index.js";
+import { parseDocument } from "@fishingnetstudios/config-docgen-core";
 import { buildGraph, hash } from "./graph.js";
 import { renderLlmsTxt } from "./llms.js";
 import type { Page } from "../site/data.js";

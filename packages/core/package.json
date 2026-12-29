@@ -1,0 +1,36 @@
+{
+  "name": "@fishingnetstudios/config-docgen-core",
+  "description": "Parse and validate ConfigDoc exports in JavaScript and TypeScript",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fishingnetstudios/config-docgen.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "scripts": {
+    "build": "node scripts/generate.mjs && tsc",
+    "prepack": "pnpm build",
+    "test": "workerd test test/worker.capnp"
+  },
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js"
+    }
+  },
+  "files": [
+    "lib/",
+    "configdoc-1.0.schema.json"
+  ],
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "esbuild": "^0.28.2",
+    "json-schema-to-typescript": "^16.0.0",
+    "typescript": "^7.1.2",
+    "workerd": "1.20261223.1"
+  }
+}

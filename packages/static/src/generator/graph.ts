@@ -6,7 +6,7 @@ import type {
   Property,
   Schema,
   TypeId,
-} from "../model/index.js";
+} from "@fishingnetstudios/config-docgen-core";
 import type { Edge, Route, Manifest, Page, SearchRow } from "../site/data.js";
 export const hash = (value: string) =>
   createHash("sha256").update(value).digest("hex").slice(0, 12);

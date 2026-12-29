@@ -42,12 +42,9 @@ jobs:
           registry-url: https://npm.pkg.github.com
           scope: "@fishingnetstudios"
       - run: pnpm install --frozen-lockfile
-      - name: Pack the release
-        run: pnpm pack --pack-destination "$RUNNER_TEMP"
+      - run: pnpm build
       - name: Publish to GitHub Packages
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DIST_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
-        run: |
-          version="$(node --print 'require("./package.json").version')"
-          pnpm publish "$RUNNER_TEMP/fishingnetstudios-config-docgen-${version}.tgz" --no-git-checks --tag "$DIST_TAG"
+        run: pnpm -r publish --no-git-checks --tag "$DIST_TAG"

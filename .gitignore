@@ -4,6 +4,6 @@ dist/
 .docgen-*/
 *.tgz
 references/
-src/model/generated.ts
+packages/core/src/generated.ts
 /example/.build/
 /example/configdoc.json

@@ -3,12 +3,18 @@ import { Heading } from "@astryxdesign/core/Heading";
 import { HStack } from "@astryxdesign/core/HStack";
 import { Link } from "@astryxdesign/core/Link";
 import { Text } from "@astryxdesign/core/Text";
-import { MetadataList, MetadataListItem } from "@astryxdesign/core/MetadataList";
+import {
+  MetadataList,
+  MetadataListItem,
+} from "@astryxdesign/core/MetadataList";
 import { Icon } from "@astryxdesign/core/Icon";
 import { IconButton } from "@astryxdesign/core/IconButton";
 import { ExternalLink } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
-import type { BindingPath, Property } from "../../model/index.js";
+import type {
+  BindingPath,
+  Property,
+} from "@fishingnetstudios/config-docgen-core";
 import type { Page } from "../data.js";
 import type { LayoutSlotProps, Slots } from "../slots.js";
 import { href } from "../navigation.js";
@@ -82,7 +88,7 @@ export function SchemaReference({
       ? href(site, edge.target, via + "." + edge.label)
       : target?.url;
     const javadoc = unresolved ? undefined : page.links[id];
-    const url = unresolved ? undefined : schemaUrl ?? javadoc;
+    const url = unresolved ? undefined : (schemaUrl ?? javadoc);
     const name = t.name.split(/[.$]/).pop();
     return (
       <span
@@ -133,9 +139,10 @@ export function SchemaReference({
       {schema.properties.map((property, i) => {
         const anchor = route!.properties[i].anchor;
         const type = types[property.type];
-        const shapes = schema.kind === "class"
-          ? schema.shapes?.filter((shape) => shape.property === property.name)
-          : undefined;
+        const shapes =
+          schema.kind === "class"
+            ? schema.shapes?.filter((shape) => shape.property === property.name)
+            : undefined;
         const flags = [
           "optional",
           "constant",

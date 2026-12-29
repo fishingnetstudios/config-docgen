@@ -15,7 +15,7 @@ Set `NODE_AUTH_TOKEN` in your environment to a GitHub personal access token (cla
 
 ```sh
 # Run pnpm init first if this directory has no package.json.
-pnpm add -D @fishingnetstudios/config-docgen
+pnpm add -D @fishingnetstudios/config-docgen-static
 pnpm exec configdocgen --help
 ```
 
@@ -50,7 +50,7 @@ for the file. Keep the exported model intact.
 
 Configure the @fishingnetstudios scope for GitHub Packages using the .npmrc
 settings in the usage guide. Use NODE_AUTH_TOKEN from the environment. Install
-@fishingnetstudios/config-docgen as a dev dependency if needed. Use defineConfig
+@fishingnetstudios/config-docgen-static as a dev dependency if needed. Use defineConfig
 from that package in configdoc.config.ts with the supplied input, title and base,
 Neutral theme, system appearance and a dedicated output directory.
 Preserve unrelated project files and scripts. Add docs:dev, docs:build and
@@ -119,7 +119,7 @@ CLI flags override configuration values. CLI paths resolve from the working dire
 This example assumes a root with a property named `storages`. Adapt overrides to the actual graph, or omit them to use generated names.
 
 ```ts
-import { defineConfig } from "@fishingnetstudios/config-docgen";
+import { defineConfig } from "@fishingnetstudios/config-docgen-static";
 
 export default defineConfig({
   title: "Game configuration",
@@ -176,7 +176,7 @@ Use `styles: ["./site.css"]` for global CSS after the built-in styles. Files und
 Declare React and its types directly in a project that authors TSX. Set `slots: { SchemaBefore: "./Notice.tsx" }` and create the module below. A slot can import a colocated CSS Module.
 
 ```tsx
-import type { SchemaSlotProps } from "@fishingnetstudios/config-docgen/react";
+import type { SchemaSlotProps } from "@fishingnetstudios/config-docgen-static/react";
 
 export default function Notice({ schema }: SchemaSlotProps) {
   return <p>{schema.properties.length} properties</p>;
@@ -193,13 +193,15 @@ Slots render during static generation and hydration. Access browser APIs in effe
 
 ## Public package API
 
-- `@fishingnetstudios/config-docgen` exports site configuration types, `defineConfig`, and the slot names.
-- `@fishingnetstudios/config-docgen/react` exports the React slot types and helpers.
-- `@fishingnetstudios/config-docgen/model` reads the model independently of the site. Build operations run through the CLI.
+For a standalone parser, configure the [GitHub Packages registry](#install-the-generator) and run `pnpm add @fishingnetstudios/config-docgen-core`. Core ships as ESM with TypeScript declarations and zero runtime dependencies. In a Cloudflare Worker, pass `await request.text()` to `parseDocument`. The validator is precompiled and works without `nodejs_compat`.
+
+- `@fishingnetstudios/config-docgen-static` exports site configuration types, `defineConfig`, and the slot names.
+- `@fishingnetstudios/config-docgen-static/react` exports the React slot types and helpers.
+- `@fishingnetstudios/config-docgen-core` reads the model independently of the site. Build operations run through the CLI.
 
 ```ts
 import { readFile } from "node:fs/promises";
-import { parseDocument } from "@fishingnetstudios/config-docgen/model";
+import { parseDocument } from "@fishingnetstudios/config-docgen-core";
 
 const result = parseDocument(await readFile("configdoc.json", "utf8"));
 if (result.ok) {

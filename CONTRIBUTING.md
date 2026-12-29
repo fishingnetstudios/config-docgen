@@ -9,7 +9,7 @@ Install the [example prerequisites](README.md#try-the-example). Run these comman
 ```sh
 pnpm install
 pnpm test
-node lib/cli.js dev --config example/configdoc.config.ts
+pnpm exec configdocgen dev --config example/configdoc.config.ts
 ```
 
 Open [Game](http://127.0.0.1:5173/my-app/). Run `pnpm example --model-only` after editing `example/java/` or `example/export.json`. The development server watches the generated JSON. After changing generator source, rerun `pnpm build` and restart the CLI.
@@ -23,18 +23,18 @@ Open [Game](http://127.0.0.1:5173/my-app/). Run `pnpm example --model-only` afte
 
 ## Verify the change
 
-`pnpm test` compiles the Game Java sources, exports the model, regenerates types, compiles the package, copies styles, and runs the Node test suite. Add focused regression coverage in `test/` when an existing case misses the behavior. For a faster iteration on one suite, run `pnpm build` followed by `node --test test/model.test.mjs` or `node --test test/site.test.mjs`.
+`pnpm test` compiles the Game Java sources, exports the model, regenerates types, compiles both packages, copies styles, and runs the Cloudflare workerd and Node tests. Add focused regression coverage in `test/` when an existing case misses the behavior. For a faster iteration on one suite, run `pnpm build` followed by `node --test test/model.test.mjs` or `node --test test/site.test.mjs`.
 
 For a site change, exercise the production build too.
 
 ```sh
-node lib/cli.js build --config example/configdoc.config.ts
-node lib/cli.js preview --config example/configdoc.config.ts
+pnpm exec configdocgen build --config example/configdoc.config.ts
+pnpm exec configdocgen preview --config example/configdoc.config.ts
 ```
 
 - Open [a property deep link](http://127.0.0.1:4173/my-app/schemas/storage/?via=game.warehouse%5B%5D.storages#type) directly and through the property tree. Check browser history, keyboard navigation, and scrolling at desktop and mobile widths.
 - For Astryx changes, check light and dark appearance and run `pnpm exec astryx doctor --built example/dist` in another terminal.
-- For package exports, assets, or dependencies, use `pnpm pack` and test the tarball in a separate pnpm project with `pnpm add -D <path-to-tarball>`. Confirm the affected imports and run the installed CLI.
+- For package exports, assets, or dependencies, use `pnpm -r pack --pack-destination <directory>` and test both tarballs in a separate pnpm project. Set a pnpm override for `@fishingnetstudios/config-docgen-core` to its local `file:./<core-tarball>` so static resolves the same build. Confirm the affected imports and run the installed CLI.
 - Check formatting with `pnpm exec prettier --check <changed-files>`, substituting the relevant paths. Run `git diff --check` before submitting.
 
 ## Pull requests

@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { parseDocument } from "@fishingnetstudios/config-docgen/model";
-import { buildGraph } from "../lib/generator/graph.js";
-import { trail } from "../lib/site/navigation.js";
+import { parseDocument } from "@fishingnetstudios/config-docgen-core";
+import { buildGraph } from "../packages/static/lib/generator/graph.js";
+import { trail } from "../packages/static/lib/site/navigation.js";
 
 const result = parseDocument(readFileSync("example/configdoc.json", "utf8"));
 assert.deepEqual(result.diagnostics, []);

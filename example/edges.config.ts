@@ -1,4 +1,4 @@
-import { defineConfig } from "@fishingnetstudios/config-docgen";
+import { defineConfig } from "@fishingnetstudios/config-docgen-static";
 
 export default defineConfig({
   title: "Game · Edge cases",

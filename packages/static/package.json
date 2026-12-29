@@ -1,0 +1,53 @@
+{
+  "name": "@fishingnetstudios/config-docgen-static",
+  "description": "Build a static React reference site from a ConfigDoc JSON export",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fishingnetstudios/config-docgen.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/copy-assets.mjs",
+    "prepack": "pnpm build"
+  },
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js"
+    },
+    "./react": {
+      "types": "./lib/site/slots.d.ts",
+      "import": "./lib/site/slots.js"
+    }
+  },
+  "bin": {
+    "configdocgen": "./lib/cli.js"
+  },
+  "files": [
+    "lib/"
+  ],
+  "dependencies": {
+    "@fishingnetstudios/config-docgen-core": "workspace:^",
+    "@astryxdesign/core": "^0.7.29",
+    "@astryxdesign/theme-butter": "^0.7.29",
+    "@astryxdesign/theme-neutral": "^0.7.29",
+    "@bprogress/react": "^1.2.7",
+    "@stylexjs/stylex": "^0.19.2",
+    "chokidar": "^6.0.1",
+    "lucide-react": "1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
+  }
+}

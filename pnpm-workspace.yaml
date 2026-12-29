@@ -1,3 +1,8 @@
+packages:
+  - 'packages/*'
+
 allowBuilds:
   '@astryxdesign/core': false
   '@astryxdesign/cli': false
+  esbuild: false
+  workerd: false

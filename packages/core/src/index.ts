@@ -1,6 +1,5 @@
-import { Ajv } from "ajv";
-import schema from "../../configdoc-1.0.schema.json" with { type: "json" };
 import type { ConfigDocModel as Input } from "./generated.js";
+import validate from "./validate.js";
 /** Identifier of a schema within one ConfigDoc export. */
 export type SchemaId = string & { readonly __schema: unique symbol };
 /** Identifier of a Java type within one ConfigDoc export. */
@@ -56,10 +55,7 @@ export type ParseResult =
       diagnostics: readonly Diagnostic[];
     }
   | { ok: false; diagnostics: readonly Diagnostic[] };
-const validate = new Ajv({
-  allErrors: true,
-  ownProperties: true,
-}).compile<Input>(schema);
+
 function lookup<T>(entries: Record<string, T>, id: string): T | undefined {
   return Object.hasOwn(entries, id) ? entries[id] : undefined;
 }

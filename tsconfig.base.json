@@ -5,12 +5,7 @@
     "rewriteRelativeImportExtensions": true,
     "strict": true,
     "skipLibCheck": true,
-    "jsx": "react-jsx",
     "declaration": true,
-    "outDir": "lib",
-    "rootDir": "src",
-    "types": ["node", "react"],
     "resolveJsonModule": true
-  },
-  "include": ["src"]
+  }
 }

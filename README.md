@@ -2,7 +2,14 @@
 
 Config DocGen consumes the ConfigDoc JSON model exported by [Config](https://github.com/fishingnetstudios/config) and generates a static configuration reference website. Each schema gets a page with searchable properties, contextual type links, and optional Javadoc links. Deploy the generated files to any static host that serves directory indexes.
 
-Install the scoped package using GitHub Packages. See [Usage](USAGE.md#install-the-generator). With an export in the current directory, run `pnpm exec configdocgen build --input configdoc.json`.
+This pnpm workspace contains two packages available through GitHub Packages once released.
+
+- [@fishingnetstudios/config-docgen-core](packages/core/) parses and validates ConfigDoc exports in Node.js, browsers, and Cloudflare Workers.
+- [@fishingnetstudios/config-docgen-static](packages/static/) builds the site with React and Vite and provides the `configdocgen` CLI.
+
+The planned MCP server will live in `packages/mcp` and consume core directly.
+
+See [Usage](USAGE.md#install-the-generator). With an export in the current directory, run `pnpm exec configdocgen build --input configdoc.json`.
 
 ## From Java configuration to a website
 
@@ -50,7 +57,7 @@ See the [Game walkthrough](example/README.md) for runtime mapping, schema naviga
 - [Usage](USAGE.md) covers setup, a copyable AI editor prompt, site customization, and deployment.
 - [Contributing](CONTRIBUTING.md) describes local development, tests, and pull requests.
 - [Internals](INTERNAL.md) explains model validation, type resolution, routing, and rendering.
-- [ConfigDoc 1.0 JSON Schema](configdoc-1.0.schema.json) defines the input structure accepted by the generator.
+- [ConfigDoc 1.0 JSON Schema](packages/core/configdoc-1.0.schema.json) defines the input structure accepted by the generator.
 
 ## Sponsoring
 

@@ -1,8 +1,8 @@
 // Compare the actual Java exports and exercise invalid inputs in memory only.
 import { readFileSync } from "node:fs";
-import { parseDocument } from "../lib/model/index.js";
-import { buildGraph } from "../lib/generator/graph.js";
-import { trail } from "../lib/site/navigation.js";
+import { parseDocument } from "@fishingnetstudios/config-docgen-core";
+import { buildGraph } from "../packages/static/lib/generator/graph.js";
+import { trail } from "../packages/static/lib/site/navigation.js";
 
 const read = (name) =>
   JSON.parse(readFileSync("example/.build/" + name + ".json", "utf8"));

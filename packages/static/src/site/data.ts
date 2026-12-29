@@ -1,5 +1,9 @@
 import type { ReactNode } from "react";
-import type { JavaType, Schema, Validation } from "../model/index.js";
+import type {
+  JavaType,
+  Schema,
+  Validation,
+} from "@fishingnetstudios/config-docgen-core";
 /**
  * A traversal from one schema to another through a property binding or a discriminator
  * shape.

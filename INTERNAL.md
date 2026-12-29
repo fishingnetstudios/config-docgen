@@ -4,24 +4,26 @@ The Java exporter scans compiled classes and resolves effective configuration sc
 
 ## Architecture
 
-| Source                                                                    | Responsibility                                                                            |
-| ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `src/cli.ts`                                                              | Parse `configdocgen` arguments, run builds, and serve development and preview requests    |
-| `src/index.ts`                                                            | Define the public site configuration, override types, and supported slots                 |
-| `src/model/index.ts`                                                      | Parse the export, validate references, and expose immutable registry lookups              |
-| `src/generator/graph.ts`                                                  | Build the reachable graph, routes, per-page data, and search rows                         |
-| `src/generator/build.ts`                                                  | Load configuration, invoke Vite, render HTML, and publish output                          |
-| `src/generator/llms.ts`                                                   | Render the AI-readable site index                                                         |
-| `src/site/data.ts`                                                        | Define the manifest, page, search, and render contracts shared by both builds             |
-| `src/site/entry-server.ts` and `src/site/entry-client.tsx`                | Render React to HTML and hydrate it in the browser                                        |
-| `src/site/Site.tsx`, `src/site/navigation.ts`, and `src/site/components/` | Manage the shell, resolve routes, and render the reference, tree, breadcrumbs, and search |
-| `src/site/slots.tsx`                                                      | Expose typed extension points and React context                                           |
+Paths in this table are relative to `packages/`.
 
-The package exposes configuration, model, and React APIs. Node-only code stays behind the CLI. The internal manifest and payload files are build artifacts. External tools should consume the versioned ConfigDoc export.
+| Source                                                                                         | Responsibility                                                                            |
+| ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `static/src/cli.ts`                                                                            | Parse `configdocgen` arguments, run builds, and serve development and preview requests    |
+| `static/src/index.ts`                                                                          | Define the public site configuration, override types, and supported slots                 |
+| `core/src/index.ts`                                                                            | Parse the export, validate references, and expose immutable registry lookups              |
+| `static/src/generator/graph.ts`                                                                | Build the reachable graph, routes, per-page data, and search rows                         |
+| `static/src/generator/build.ts`                                                                | Load configuration, invoke Vite, render HTML, and publish output                          |
+| `static/src/generator/llms.ts`                                                                 | Render the AI-readable site index                                                         |
+| `static/src/site/data.ts`                                                                      | Define the manifest, page, search, and render contracts shared by both builds             |
+| `static/src/site/entry-server.ts` and `static/src/site/entry-client.tsx`                       | Render React to HTML and hydrate it in the browser                                        |
+| `static/src/site/Site.tsx`, `static/src/site/navigation.ts`, and `static/src/site/components/` | Manage the shell, resolve routes, and render the reference, tree, breadcrumbs, and search |
+| `static/src/site/slots.tsx`                                                                    | Expose typed extension points and React context                                           |
+
+Static depends on core through the pnpm workspace. Core owns the document API and static exposes configuration and React APIs. Node-only code stays behind the CLI. The internal manifest and payload files are build artifacts. External tools should consume the versioned ConfigDoc export.
 
 ## Model validation
 
-The input is a ConfigDoc 1.x document. Its `formatVersion` evolves independently of the Java CLI request's `configVersion` and the npm package version. The [local JSON Schema](configdoc-1.0.schema.json) is provisional, derived from the Java project's ConfigDoc guide and Warehouse export. Keep it aligned with the exporter.
+The input is a ConfigDoc 1.x document. Its `formatVersion` evolves independently of the Java CLI request's `configVersion` and the npm package version. The [local JSON Schema](packages/core/configdoc-1.0.schema.json) is provisional, derived from the Java project's ConfigDoc guide and Warehouse export. Keep it aligned with the exporter.
 
 1. `parseDocument` parses text or clones an object. Failures return `INVALID_JSON`.
 2. Ajv checks structure and the version pattern. It reports all structural errors using instance paths.
@@ -30,7 +32,7 @@ The input is a ConfigDoc 1.x document. Its `formatVersion` evolves independently
 
 A valid document has separate schema, type, and validation registries. Their branded IDs are local to that export. Properties are the effective list produced by Java. The generator preserves its order. Validation messages resolve through shared IDs. Build graph construction additionally requires at least one root.
 
-To change the provisional schema, edit `scripts/schema.mjs` and run `node scripts/schema.mjs`. Review the JSON diff, then run `pnpm build`. The build uses `scripts/generate.mjs` to derive types and brand references in `src/model/generated.ts`. When adopting a canonical upstream schema, reconcile the generation script and fixtures before regenerating.
+From `packages/core`, edit `scripts/schema.mjs` and run `node scripts/schema.mjs`. Review the JSON diff, then run `pnpm build` from the workspace root. The build uses `scripts/generate.mjs` to derive types and brand references in `packages/core/src/generated.ts`. The script also precompiles Ajv validation and bundles its helpers as ESM. Core has no runtime dependencies. The workerd test loads the compiled modules with no Node compatibility flags. When adopting a canonical upstream schema, reconcile the generation script and fixtures before regenerating.
 
 ## Type resolution and linking
 

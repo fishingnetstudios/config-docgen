@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { parseDocument } from "@fishingnetstudios/config-docgen/model";
-import { buildGraph } from "../lib/generator/graph.js";
-import { paths, contextPath, trail } from "../lib/site/navigation.js";
+import { parseDocument } from "@fishingnetstudios/config-docgen-core";
+import { buildGraph } from "../packages/static/lib/generator/graph.js";
+import { paths, contextPath, trail } from "../packages/static/lib/site/navigation.js";
 // Exercise the original Warehouse subgraph without assuming export-local IDs.
 const game = JSON.parse(readFileSync("example/configdoc.json", "utf8"));
 const warehouse = game.schemas[game.roots[0]].properties
