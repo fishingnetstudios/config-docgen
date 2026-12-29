@@ -7,7 +7,8 @@
 
 ## Code and package boundaries
 
-- Keep the executable in `packages/static/src/cli.ts` and the public configuration API in `packages/static/src/index.ts`. The supported library entry points are `@fishingnetstudios/config-docgen-static`, `@fishingnetstudios/config-docgen-core`, and `@fishingnetstudios/config-docgen-static/react`. Keep build operations internal to the CLI.
+- Keep the executable in `packages/static/src/cli.ts` and the public configuration API in `packages/static/src/index.ts`. The supported library entry points are `@fishingnetstudios/config-docgen-static`, `@fishingnetstudios/config-docgen-core`, `@fishingnetstudios/config-docgen-static/react`, and `@fishingnetstudios/config-docgen-mcp`. Keep build operations internal to the CLI.
+- Keep the MCP Worker factory in `packages/mcp/` and the private Wrangler example in `example-mcp/`. Serve the export through core independently of static. Exercise the endpoint locally with `pnpm --dir example-mcp test` after building and generating the Game model.
 - Put JSON parsing and validation in `packages/core/src/` (no Node APIs or runtime code generation), Node-only generation and Vite orchestration in `packages/static/src/generator/`, and React, navigation, and browser-safe payload types in `packages/static/src/site/`. Keep Node APIs out of browser modules. Use relative imports with the repository's NodeNext file extension conventions.
 - Give substantial UI features their own component files. Keep state with its owner and keep the server render and initial hydration consistent. Read storage, URLs, and other browser state after hydration.
 - Change model types through `packages/core/configdoc-1.0.schema.json` and the generation scripts. `pnpm build` regenerates `packages/core/src/generated.ts`. Validate the model version and graph references at the input boundary. Explicitly unresolved Java types remain valid leaves.
@@ -21,6 +22,6 @@
 
 ## Verification
 
-- Run `pnpm test` for code changes. It generates the model types, compiles both packages, and runs the workerd and Node tests.
+- Run `pnpm test` for code changes. It generates the model types, compiles all three packages, and runs the workerd and Node tests.
 - For site changes, build and preview the [Warehouse example](example/configdoc.config.ts) using the commands in the [README](README.md#try-the-example). Exercise the affected UI at desktop and mobile widths. For navigation or layout changes, check deep links, scroll position, and keyboard operation. Use `pnpm exec astryx doctor --built example/dist` for Astryx integration checks.
-- For changes to entry points, assets, or package dependencies, run `pnpm -r pack` and verify both tarballs in a separate pnpm project. Check the affected public imports and build a site with the installed CLI.
+- For changes to entry points, assets, or package dependencies, run `pnpm -r pack` and verify the affected tarballs in a separate pnpm project. Check the affected public imports and build a site with the installed CLI.

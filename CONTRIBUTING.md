@@ -16,14 +16,14 @@ Open [Game](http://127.0.0.1:5173/my-app/). Run `pnpm example --model-only` afte
 
 ## Make a change
 
-- Follow the existing strict TypeScript and NodeNext import conventions. Keep the CLI and Vite build code out of the browser bundle. Preserve the three public package entry points described in [Usage](USAGE.md#public-package-api).
+- Follow the existing strict TypeScript and NodeNext import conventions. Keep the CLI and Vite build code out of the browser bundle. Preserve the public package entry points described in [Usage](USAGE.md#public-package-api).
 - For model changes, check the exporter's contract first. Update the schema source and regenerate types as described in [Internals](INTERNAL.md#model-validation).
 - For UI changes, use the installed Astryx components and theme tokens. Check the relevant API with `pnpm exec astryx component <Component>`. Keep the initial browser render consistent with the generated HTML.
 - Use pnpm for dependency changes and include the corresponding lockfile changes. Keep generated output in `lib/` and `example/dist/` out of commits.
 
 ## Verify the change
 
-`pnpm test` compiles the Game Java sources, exports the model, regenerates types, compiles both packages, copies styles, and runs the Cloudflare workerd and Node tests. Add focused regression coverage in `test/` when an existing case misses the behavior. For a faster iteration on one suite, run `pnpm build` followed by `node --test test/model.test.mjs` or `node --test test/site.test.mjs`.
+`pnpm test` compiles the Game Java sources, exports the model, regenerates types, compiles all three packages, copies styles, and runs the Cloudflare workerd and Node tests, including the [local MCP client checks and Wrangler dry run](example-mcp/). Add focused regression coverage in `test/` when an existing case misses the behavior. For a faster iteration on one suite, run `pnpm build` followed by `node --test test/model.test.mjs` or `node --test test/site.test.mjs`.
 
 For a site change, exercise the production build too.
 
@@ -34,7 +34,7 @@ pnpm exec configdocgen preview --config example/configdoc.config.ts
 
 - Open [a property deep link](http://127.0.0.1:4173/my-app/schemas/storage/?via=game.warehouse%5B%5D.storages#type) directly and through the property tree. Check browser history, keyboard navigation, and scrolling at desktop and mobile widths.
 - For Astryx changes, check light and dark appearance and run `pnpm exec astryx doctor --built example/dist` in another terminal.
-- For package exports, assets, or dependencies, use `pnpm -r pack --pack-destination <directory>` and test both tarballs in a separate pnpm project. Set a pnpm override for `@fishingnetstudios/config-docgen-core` to its local `file:./<core-tarball>` so static resolves the same build. Confirm the affected imports and run the installed CLI.
+- For package exports, assets, or dependencies, use `pnpm -r pack --pack-destination <directory>` and test the affected tarballs in a separate pnpm project. Set a pnpm override for `@fishingnetstudios/config-docgen-core` to its local `file:./<core-tarball>` so static or MCP resolves the same build. Confirm the affected imports and run the installed CLI.
 - Check formatting with `pnpm exec prettier --check <changed-files>`, substituting the relevant paths. Run `git diff --check` before submitting.
 
 ## Pull requests

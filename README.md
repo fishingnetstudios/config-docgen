@@ -2,12 +2,11 @@
 
 Config DocGen consumes the ConfigDoc JSON model exported by [Config](https://github.com/fishingnetstudios/config) and generates a static configuration reference website. Each schema gets a page with searchable properties, contextual type links, and optional Javadoc links. Deploy the generated files to any static host that serves directory indexes.
 
-This pnpm workspace contains two packages available through GitHub Packages once released.
+This pnpm workspace contains three packages available through GitHub Packages once released.
 
 - [@fishingnetstudios/config-docgen-core](packages/core/) parses and validates ConfigDoc exports in Node.js, browsers, and Cloudflare Workers.
 - [@fishingnetstudios/config-docgen-static](packages/static/) builds the site with React and Vite and provides the `configdocgen` CLI.
-
-The planned MCP server will live in `packages/mcp` and consume core directly.
+- [@fishingnetstudios/config-docgen-mcp](packages/mcp/) serves one export as read-only documentation over Streamable HTTP. [Run the Worker locally](example-mcp/) with Wrangler and [explore the tools in MCP Inspector](example-mcp/#inspect-the-running-worker).
 
 See [Usage](USAGE.md#install-the-generator). With an export in the current directory, run `pnpm exec configdocgen build --input configdoc.json`.
 

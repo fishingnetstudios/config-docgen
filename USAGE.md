@@ -191,12 +191,17 @@ export default function Notice({ schema }: SchemaSlotProps) {
 
 Slots render during static generation and hydration. Access browser APIs in effects or event handlers. Use `useSite()` for layout context and `<Link to={site.base}>` for internal links. The slot helper `resolveBinding(property, [1, 0])` returns a route or `undefined`. Use `await loadSchema(id)` in the browser for another page's payload.
 
+## Serve documentation through MCP
+
+Use the [Worker factory](packages/mcp/) to serve a single public ConfigDoc export without generating a static site. The [example project](example-mcp/) includes Wrangler settings and MCP client tests.
+
 ## Public package API
 
 For a standalone parser, configure the [GitHub Packages registry](#install-the-generator) and run `pnpm add @fishingnetstudios/config-docgen-core`. Core ships as ESM with TypeScript declarations and zero runtime dependencies. In a Cloudflare Worker, pass `await request.text()` to `parseDocument`. The validator is precompiled and works without `nodejs_compat`.
 
 - `@fishingnetstudios/config-docgen-static` exports site configuration types, `defineConfig`, and the slot names.
 - `@fishingnetstudios/config-docgen-static/react` exports the React slot types and helpers.
+- `@fishingnetstudios/config-docgen-mcp` exports `createConfigDocWorker` and `ConfigDocWorkerOptions`.
 - `@fishingnetstudios/config-docgen-core` reads the model independently of the site. Build operations run through the CLI.
 
 ```ts

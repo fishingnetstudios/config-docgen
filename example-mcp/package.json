@@ -1,0 +1,20 @@
+{
+  "name": "config-docgen-mcp-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "inspector": "mcp-inspector --web --transport http --server-url http://127.0.0.1:8787/mcp",
+    "deploy": "wrangler deploy",
+    "test": "tsc && node --test test/*.test.mjs && wrangler deploy --dry-run"
+  },
+  "dependencies": {
+    "@fishingnetstudios/config-docgen-mcp": "workspace:^"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@modelcontextprotocol/inspector": "2.21.0",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

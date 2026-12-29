@@ -1,8 +1,11 @@
 packages:
   - 'packages/*'
+  - 'example-mcp'
 
 allowBuilds:
   '@astryxdesign/core': false
   '@astryxdesign/cli': false
   esbuild: false
   workerd: false
+  core-js-pure: false
+  '@modelcontextprotocol/inspector': false

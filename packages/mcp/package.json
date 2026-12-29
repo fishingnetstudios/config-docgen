@@ -1,0 +1,39 @@
+{
+  "name": "@fishingnetstudios/config-docgen-mcp",
+  "description": "Serve ConfigDoc documentation over MCP on Cloudflare Workers",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fishingnetstudios/config-docgen.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepack": "pnpm build",
+    "test": "node --test test/*.test.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js"
+    }
+  },
+  "files": [
+    "lib/"
+  ],
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "@types/node": "^26.6.12"
+  },
+  "dependencies": {
+    "@fishingnetstudios/config-docgen-core": "workspace:^",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "agents": "^0.38.1",
+    "zod": "^4.6.7",
+    "@cloudflare/workers-types": "^5.20261014.1"
+  }
+}

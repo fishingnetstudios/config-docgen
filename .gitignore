@@ -7,3 +7,5 @@ references/
 packages/core/src/generated.ts
 /example/.build/
 /example/configdoc.json
+
+.wrangler/
