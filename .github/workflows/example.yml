@@ -2,8 +2,7 @@ name: Publish example
 
 on:
   push:
-    branches-ignore: [gh-pages]
-    tags: ["**"]
+    branches: [main]
 
 concurrency:
   group: example-pages
