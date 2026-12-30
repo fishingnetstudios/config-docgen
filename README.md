@@ -67,6 +67,7 @@ See the [Game walkthrough](example/README.md) for runtime mapping, schema naviga
 | [![Alt text](./assets/discord-banner.png)](https://discord.gg/HRAEKapRwx)  | [![Alt text](./assets/b2l-banner.png)](https://buildtolaunch.org/join/6e18cb334baa1a40?k=referral)  |
 
 [![Alt text](./assets/freaksmc-banner.png)](https://freaksmc.com/?ref=BANHMI)
+_(I earn a commission if you buy through this link)_
 
 ## License
 
